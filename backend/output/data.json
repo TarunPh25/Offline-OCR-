@@ -1,0 +1,401 @@
+[
+    {
+        "id": "ab7deb5b-b706-4c3d-9caa-2e40e89e65fc",
+        "filename": "Screenshot 2026-02-05 at 3.16.01\u202fPM.png",
+        "local_path": "uploads/ab7deb5b-b706-4c3d-9caa-2e40e89e65fc.png",
+        "extracted_text": "",
+        "details": []
+    },
+    {
+        "id": "b9c5baad-b403-4f0e-b4cf-2b88b846cc85",
+        "filename": "Screenshot 2026-02-05 at 3.16.01\u202fPM.png",
+        "local_path": "uploads/b9c5baad-b403-4f0e-b4cf-2b88b846cc85.png",
+        "extracted_text": "Meeting Notes - Discuss project roadmap - Review budget - Team building event",
+        "details": [
+            {
+                "text": "Meeting Notes",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "- Discuss project roadmap",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "- Review budget",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "- Team building event",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "id": "f06b7711-a543-4c84-a348-dd3de4039b2a",
+        "filename": "Screenshot 2026-02-05 at 3.16.01\u202fPM.png",
+        "local_path": "uploads/f06b7711-a543-4c84-a348-dd3de4039b2a.png",
+        "extracted_text": "Meeting Notes - Discuss project roadmap - Review budget - Team building event",
+        "details": [
+            {
+                "text": "Meeting Notes",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "- Discuss project roadmap",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "- Review budget",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "- Team building event",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "id": "515fdd9a-05f2-47e7-aeeb-0f348c746d05",
+        "filename": "WhatsApp Image 2026-02-05 at 3.08.22 PM.jpeg",
+        "local_path": "uploads/515fdd9a-05f2-47e7-aeeb-0f348c746d05.jpeg",
+        "extracted_text": "This is a sample text extracted from the uploaded image. The OCR engine is running in simulation mode.",
+        "details": [
+            {
+                "text": "This is a sample text extracted from the uploaded image.",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "The OCR engine is running in simulation mode.",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "id": "7f7f0915-2584-42ca-8af8-e1904d7a3974",
+        "filename": "WhatsApp Image 2026-02-05 at 3.08.22 PM.jpeg",
+        "local_path": "uploads/7f7f0915-2584-42ca-8af8-e1904d7a3974.jpeg",
+        "extracted_text": "invoice #12345 Billed To: John Doe Amount Due: $500.00 Due Date: Immediate",
+        "details": [
+            {
+                "text": "invoice #12345",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "Billed To: John Doe",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "Amount Due: $500.00",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "Due Date: Immediate",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            }
+        ]
+    },
+    {
+        "id": "70b7407a-9ca1-4551-ab30-e2e887a0cbf6",
+        "filename": "WhatsApp Image 2026-02-05 at 3.08.22 PM.jpeg",
+        "local_path": "uploads/70b7407a-9ca1-4551-ab30-e2e887a0cbf6.jpeg",
+        "extracted_text": "This is a sample text extracted from the uploaded image. The OCR engine is running in simulation mode.",
+        "details": [
+            {
+                "text": "This is a sample text extracted from the uploaded image.",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            },
+            {
+                "text": "The OCR engine is running in simulation mode.",
+                "confidence": 0.99,
+                "bbox": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        100,
+                        0
+                    ],
+                    [
+                        100,
+                        20
+                    ],
+                    [
+                        0,
+                        20
+                    ]
+                ]
+            }
+        ]
+    }
+]

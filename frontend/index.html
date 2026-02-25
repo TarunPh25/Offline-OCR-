@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline OCR</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-foreground: #f8fafc;
+      --background: #ffffff;
+      --foreground: #020617;
+      --muted: #f1f5f9;
+      --muted-foreground: #64748b;
+      --border: #e2e8f0;
+      --radius: 0.5rem;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.025em;
+    }
+
+    p.subtitle {
+      color: var(--muted-foreground);
+      font-size: 1.1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--background);
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-footer {
+      padding: 1.5rem;
+      background-color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 3rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .upload-area:hover,
+    .upload-area.drag-active {
+      border-color: var(--primary);
+      background-color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      background-color: var(--muted);
+      padding: 1rem;
+      border-radius: var(--radius);
+      font-family: monospace;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+    }
+
+    .history-item {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      background-color: var(--muted);
+      color: var(--muted-foreground);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #preview-img {
+      max-width: 100%;
+      max-height: 200px;
+      margin-top: 1rem;
+      border-radius: var(--radius);
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Offline OCR</h1>
+      <p class="subtitle">Secure, local image-to-text extraction.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Upload Section -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Upload Image</h3>
+        </div>
+        <div class="card-content">
+          <div id="drop-zone" class="upload-area">
+            <p id="upload-text">Click or Drag & Drop Image Here</p>
+            <input type="file" id="file-input" class="hidden" accept="image/*">
+            <img id="preview-img" alt="Preview">
+          </div>
+        </div>
+        <div class="card-footer">
+          <button id="clear-btn" class="btn"
+            style="background: transparent; border: 1px solid var(--border);">Clear</button>
+          <button id="process-btn" class="btn btn-primary" disabled>Extract Text</button>
+        </div>
+      </div>
+
+      <!-- Result Section -->
+      <div id="result-card" class="card hidden">
+        <div class="card-header">
+          <h3 class="card-title">Extraction Result</h3>
+        </div>
+        <div class="card-content">
+          <div id="result-text" class="result-box"></div>
+        </div>
+      </div>
+
+      <!-- History Section -->
+      <div class="card" style="grid-column: span 1;">
+        <div class="card-header">
+          <h3 class="card-title">Recent History</h3>
+        </div>
+        <div class="card-content" style="padding: 0;">
+          <div id="history-list">
+            <!-- History items will go here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const previewImg = document.getElementById('preview-img');
+    const uploadText = document.getElementById('upload-text');
+    const processBtn = document.getElementById('process-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultCard = document.getElementById('result-card');
+    const resultText = document.getElementById('result-text');
+    const historyList = document.getElementById('history-list');
+
+    let selectedFile = null;
+
+    // Load History
+    async function loadHistory() {
+      try {
+        const res = await fetch('/history');
+        const data = await res.json();
+        historyList.innerHTML = '';
+        data.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'history-item';
+          div.innerHTML = `
+                    <div>
+                        <div style="font-weight: 500;">${item.filename}</div>
+                        <div style="font-size: 0.875rem; color: var(--muted-foreground);">${item.extracted_text.substring(0, 50)}...</div>
+                    </div>
+                `;
+          historyList.appendChild(div);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    loadHistory();
+
+    // Drag & Drop
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drag-active');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('drag-active');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-active');
+      if (e.dataTransfer.files.length) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) {
+        handleFile(e.target.files[0]);
+      }
+    });
+
+    function handleFile(file) {
+      selectedFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        previewImg.src = e.target.result;
+        previewImg.style.display = 'block';
+        uploadText.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+      processBtn.disabled = false;
+      resultCard.classList.add('hidden');
+    }
+
+    clearBtn.addEventListener('click', () => {
+      selectedFile = null;
+      fileInput.value = '';
+      previewImg.style.display = 'none';
+      uploadText.style.display = 'block';
+      processBtn.disabled = true;
+      resultCard.classList.add('hidden');
+    });
+
+    processBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+
+      processBtn.textContent = 'Processing...';
+      processBtn.disabled = true;
+
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+
+      try {
+        const res = await fetch('/upload', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        resultText.textContent = data.extracted_text;
+        resultCard.classList.remove('hidden');
+        loadHistory();
+      } catch (e) {
+        alert('Error processing image');
+      } finally {
+        processBtn.textContent = 'Extract Text';
+        processBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+
+</html>
